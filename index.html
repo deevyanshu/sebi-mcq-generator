@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEBI Grade A Mock Gen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; }
+        .option-card:hover { border-color: #3b82f6; background-color: #eff6ff; }
+        .correct { border-color: #10b981 !important; background-color: #d1fae5 !important; }
+        .wrong { border-color: #ef4444 !important; background-color: #fee2e2 !important; }
+        .selected-wrong { border-color: #ef4444 !important; background-color: #fee2e2 !important; outline: 2px solid #ef4444; }
+        /* Prevent selection during quiz */
+        .no-select { user-select: none; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-slate-800">SEBI Grade A Quiz Generator</h1>
+            <p class="text-slate-500 mt-2">Upload your study material to generate exam-level MCQs</p>
+        </div>
+
+        <!-- Setup Section -->
+        <div id="setup-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mb-8">
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Upload PDF Documents (Multiple allowed)</label>
+                <div class="border-2 border-dashed border-slate-200 rounded-xl p-8 text-center hover:border-blue-400 transition-colors bg-slate-50 relative">
+                    <input type="file" id="pdf-upload" accept="application/pdf" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"/>
+                    <div class="text-slate-500">
+                        <p class="font-medium">Click or drag PDFs here</p>
+                        <p class="text-xs mt-1 text-slate-400">Finance, Management, Companies Act, etc.</p>
+                    </div>
+                </div>
+                <div id="file-list" class="mt-4 space-y-2"></div>
+            </div>
+
+            <button id="generate-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all disabled:bg-slate-300 flex items-center justify-center gap-2">
+                <span>Generate SEBI Level Quiz</span>
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-section" class="hidden text-center p-12">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+            <p id="loading-text" class="text-slate-600 font-medium italic">Analyzing content and framing high-difficulty questions...</p>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="hidden space-y-6 no-select">
+            <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 sticky top-4 z-10 shadow-sm">
+                <span id="question-progress" class="font-semibold text-slate-700 text-sm">Question 1 of 5</span>
+                <span id="score-display" class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Score: 0</span>
+            </div>
+
+            <div id="question-card" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8">
+                <h2 id="question-text" class="text-lg font-bold text-slate-800 mb-6 leading-relaxed"></h2>
+                <div id="options-list" class="space-y-3">
+                    <!-- Options injected here -->
+                </div>
+                
+                <div id="feedback-area" class="hidden mt-6 p-5 rounded-xl text-sm leading-relaxed border border-transparent"></div>
+
+                <div class="flex gap-4 mt-8">
+                    <button id="prev-btn" class="hidden flex-1 bg-slate-200 text-slate-700 py-4 rounded-xl font-bold hover:bg-slate-300 transition-transform active:scale-95">
+                        Previous
+                    </button>
+                    <button id="next-btn" class="hidden flex-1 bg-slate-800 text-white py-4 rounded-xl font-bold hover:bg-slate-900 shadow-lg transition-transform active:scale-95">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="hidden text-center bg-white rounded-2xl shadow-xl p-12 border border-slate-200">
+            <div class="text-6xl mb-4">🏆</div>
+            <h2 class="text-3xl font-bold text-slate-800 mb-2">Quiz Completed</h2>
+            <p id="final-score" class="text-xl text-slate-600 mb-8"></p>
+            <div class="flex flex-col gap-3">
+                <button onclick="location.reload()" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition-all">Start New Session</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
