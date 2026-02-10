@@ -1,4 +1,4 @@
-const apiKey = "AIzaSyAap_LoDDUP7p3VShFV6uOyXH53V_UWdpA"; // Set by environment
+const apiKey = ""; // Set by environment
 const modelName = "gemini-2.5-flash-preview-09-2025";
         
 let quizData = [];
@@ -233,4 +233,5 @@ function showFinalResults() {
     const percentage = (score / quizData.length) * 100;
     let message = percentage >= 80 ? "Excellent Mastery!" : percentage >= 50 ? "Good Effort!" : "Keep Studying!";
     document.getElementById('final-score').innerText = `${message} You scored ${score} out of ${quizData.length}.`;
+
 }
